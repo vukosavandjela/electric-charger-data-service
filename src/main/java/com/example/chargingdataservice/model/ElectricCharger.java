@@ -1,5 +1,6 @@
 package com.example.chargingdataservice.model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import java.io.Serializable;
 import java.time.Instant;
@@ -19,7 +20,10 @@ public class ElectricCharger implements Serializable {
     @Column(nullable = false)
     private String deviceId;
 
+   // @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Europe/Belgrade")
     private Instant startChargingTime;
+
+    //@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Europe/Belgrade")
     private Instant endChargingTime;
     private String status;
     private double currentA;
